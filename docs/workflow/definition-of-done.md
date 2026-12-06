@@ -29,7 +29,7 @@ Every PR passes this one checklist.
 - [ ] `pnpm lint`, `pnpm typecheck` and `pnpm test` pass locally on the final commit, and `pnpm docs:check` passes. (check: pnpm lint && pnpm typecheck && pnpm test && pnpm docs:check)
 - [ ] Docs affected by the change are updated in this PR; `pnpm docs:generate` was run and committed if the schema, routes or realtime events changed. (prose)
 - [ ] Migrations follow ADR 0003 (never hand-edited). (prose)
-- [ ] No limit, code or wire shape is re-declared outside contracts. (check: pnpm lint)
+- [ ] No limit, code or wire shape is re-declared outside contracts. (prose)
 - [ ] Nothing outside the Ticket changed; anything noticed is appended to `docs/laters.md` or raised. (hook: guard-pr)
 - [ ] Every assumption is listed in the PR body and under the Ticket's `## Comments`. (prose)
 - [ ] The latest feature branch is merged in; the PR targets the feature branch, links the Ticket and says how the change was verified (including the browser check when the testing policy requires one). (prose)

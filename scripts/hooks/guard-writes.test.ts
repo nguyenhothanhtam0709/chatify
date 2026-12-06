@@ -162,7 +162,7 @@ test('the Doc Writer may write a path in writes and nothing else', () => {
   ]) {
     assert.match(
       canWrite(path, 'doc-writer', f) ?? '',
-      new RegExp(`${path}.*only its scope file's .writes:`),
+      new RegExp(`${path}.*scope file's .writes:`),
     );
   }
   assert.ok(canWrite('docs/laters.md', 'doc-writer', facts()));

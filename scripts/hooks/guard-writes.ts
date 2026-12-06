@@ -51,7 +51,7 @@ export const canWrite = (
   if (role === 'doc-writer') {
     return path !== null && facts.writes.includes(path)
       ? null
-      : `${path ?? 'A path outside the repo'} is not writable: the Doc Writer writes only its scope file's \`writes:\`, and ${path ?? 'this path'} is not in it.`;
+      : `${path ?? 'A path outside the repo'} is not in the scope file's \`writes:\`; the Doc Writer writes only those.`;
   }
   if (role !== 'implementer' || path === null) return null;
   if (

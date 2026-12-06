@@ -1,6 +1,6 @@
 # Spec: Learning Loop
 
-Status: ready-for-agent
+Status: resolved
 
 ## Problem Statement
 

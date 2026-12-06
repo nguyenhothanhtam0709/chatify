@@ -48,6 +48,11 @@ export const canWrite = (
       ? null
       : `Doc Sync writes only files with \`kind: descriptive\` front matter, not ${path}.`;
   }
+  if (role === 'doc-writer') {
+    return path !== null && facts.writes.includes(path)
+      ? null
+      : `${path ?? 'A path outside the repo'} is not in the scope file's \`writes:\`; the Doc Writer writes only those.`;
+  }
   if (role !== 'implementer' || path === null) return null;
   if (
     facts.packages.some((name) => inPackage(path, name)) ||

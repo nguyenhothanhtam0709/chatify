@@ -218,3 +218,31 @@ Ticket 00009-04 made the mutation clients (`login`, `register`, `updateProfile`,
 - **Seen:** while planning the Factory hardening Specs. A change to `docs/workflow/` or an agent definition has no way to show whether agents do better or worse afterwards.
 - **Not done:** needs numbers first, from the per-Ticket metrics line planned in the Learning Loop Spec.
 - **Idea:** keep one or two `resolved` Tickets as benchmarks, replay them from their starting commit with the new docs, and compare escalations, check failures and diff size with the original run.
+
+## Check the Feature Branch tip before a task PR opens
+
+**Tag:** factory
+
+- **Seen:** in Spec 00018, five of seven task PRs (01, 03, 04, 06, 07) were sent back to merge the Feature Branch tip, which moved while Tickets ran in parallel.
+- **Idea:** `guard-pr` denies opening a task PR whose branch does not contain the Feature Branch tip on `origin`, as `pnpm preflight` checks at the start.
+
+## Read and write scope gaps seen in Spec 00018
+
+**Tag:** factory
+
+- **Seen:** the read guard denied whole reads of Tickets and `docs/workflow/setup.md` to the Orchestrator and to Ticket 01. Ticket 04 read `docs/factory/roles/doc-sync.md` and `docs/workflow/definition-of-done.md` outside its scope. Ticket 01's _Also writes_ left out `docs/workflow/setup.md`, so `guard-pr` blocked it.
+- **Idea:** let the Orchestrator's main session read Tickets whole, and review which docs the read guard always allows.
+
+## Prose rule: every PR passes the definition of done checklist
+
+**Tag:** factory
+
+- **Rule:** [definition of done](workflow/definition-of-done.md): every PR carries the ticked checklist and closes its Ticket. `(prose)`
+- **Broken:** [#241](https://github.com/nguyenhothanhtam0709/chatify/pull/241): Ticket 02's PR had no checklist and did not close its Ticket.
+
+## Prose rule: stop when preflight fails
+
+**Tag:** factory
+
+- **Rule:** [Implementer](factory/roles/implementer.md): when `pnpm preflight` fails, stop; do not start until it passes. `(prose)`
+- **Broken:** [#250](https://github.com/nguyenhothanhtam0709/chatify/pull/250): the review-fix Implementer went on after preflight rejected `agent/00018-review-fix`, a branch name the Orchestrator's brief gave.

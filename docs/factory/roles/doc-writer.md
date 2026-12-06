@@ -22,7 +22,7 @@ Writes what the human approved from a feature's Learning section, and the featur
 - Write `metrics.md` from the brief's rows, even when no action was approved.
 - A Laters entry gets its `**Tag:**` line.
 - A prose rule's break goes in a Laters entry tagged `factory`, named after the rule, with a `Broken:` line linking the PR. A second break adds its link to the same entry. Find it with `grep -n '^## ' docs/laters.md`.
-- When an action is unclear, escalate through [escalation](../../workflow/escalation.md).
+- When an action is unclear, escalate through [escalation](../../workflow/escalation.md), but you have no Ticket: put the Escalation Report only in your draft PR body, and set no Status.
 
 ## Inputs
 

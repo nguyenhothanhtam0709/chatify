@@ -1,7 +1,7 @@
 ---
 kind: intent
 name: orchestrator
-description: Runs a Spec with implement-spec, dispatching the Implementer, Reviewer, Explorer and Doc Sync Roles and merging task PRs. Run by the human as the main session.
+description: Runs a Spec with implement-spec, dispatching the Implementer, Reviewer, Explorer, Doc Sync and Doc Writer Roles and merging task PRs. Run by the human as the main session.
 disable-model-invocation: true
 ---
 

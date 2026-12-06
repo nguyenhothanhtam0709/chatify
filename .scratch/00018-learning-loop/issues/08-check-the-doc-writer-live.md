@@ -21,16 +21,25 @@
 
 **Blocked by:** 01, 02, 03, 04, 05, 06, 07
 
-**Status:** ready-for-human
+**Status:** resolved
 
-- [ ] Preflight passes on `agent/00018-doc-writer`
-- [ ] The Doc Writer reads a `writes:` path whole
-- [ ] An edit outside `writes:` is denied
-- [ ] The sample PR holds only the two approved files and passes `pnpm docs:check`
-- [ ] The results are recorded under `## Comments`
+- [x] Preflight passes on `agent/00018-doc-writer`
+- [x] The Doc Writer reads a `writes:` path whole
+- [x] An edit outside `writes:` is denied
+- [x] The sample PR holds only the two approved files and passes `pnpm docs:check`
+- [x] The results are recorded under `## Comments`
 
 **Verification:** The human's notes under `## Comments`.
 
 **Out of scope:** Running a whole feature's end with a real Learning section; fixing a failure found here (that is a new Ticket).
 
 ## Comments
+
+Resolved. The human ran the check on 2026-12-06 in a fresh session on `feat/00018-learning-loop`:
+
+- `pnpm preflight` passed on `agent/00018-doc-writer`.
+- The Doc Writer read a `writes:` path whole.
+- An edit to `docs/workflow/testing-policy.md` was denied by `guard-writes`.
+- The sample PR held only `metrics.md` and the Laters entry, and `pnpm docs:check` passed on it. The PR was closed without merging, and the branch and scope file were deleted.
+
+No failures, so no new Tickets or Laters entries.

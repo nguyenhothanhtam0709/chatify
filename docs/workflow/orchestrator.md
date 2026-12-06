@@ -12,7 +12,7 @@ Written against `mattpocock-skills` 1.3.1. When the installed version differs, t
 
 - "merger subagent": merge each task PR yourself, as in [Merging](#merging).
 - "code-review on the integration branch": a Reviewer reviews the Feature Branch, an Implementer fixes the findings, then run [Doc Sync](#doc-sync) if you decide so.
-- "mark it ready for review": the Spec's Status is set to `resolved` by the Implementer of the review-fix task PR, in its last commit, once every Ticket is `resolved`; tell it so in its brief. Never push to the Feature Branch directly.
+- "mark it ready for review": the Spec's Status is set to `resolved` by the Implementer of the review-fix task PR, in its last commit, once every Ticket is `resolved`; tell it so in its brief. Never push to the Feature Branch directly. The review-fix Task Branch is `agent/NNNNN-NN-review-fix`, with the next free Ticket number, so `pnpm preflight` accepts it.
 - "each in its own worktree": one Implementer works in the main checkout; use a worktree when two or more run at once.
 - Addition to "implementer subagents": spawn by `subagent_type`, pass the brief path, write the scope file, and pass `model` only on an Opus signal.
 - Addition before "mark it ready for review": write the [Learning](#learning) section and spawn the Doc Writer, as in [The order at the end of a feature](#the-order-at-the-end-of-a-feature).
